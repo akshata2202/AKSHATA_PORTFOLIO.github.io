@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshata Wagh | Software Engineer</title>
+<meta name="description" content="Software engineer building reliable backend services, APIs and AI-powered applications.">
+<meta property="og:title" content="Akshata Wagh | Software Engineer">
+<meta property="og:description" content="Backend services, APIs, full-stack features and AI-powered applications.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#fafaf9; --surface:#ffffff; --text:#1c1917; --muted:#57534e;
+    --line:#e7e5e4; --accent:#4f46e5; --accent-soft:#eef2ff; --ok:#15803d; --warn:#b45309;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0a09; --surface:#171412; --text:#f5f5f4; --muted:#a8a29e;
+      --line:#292524; --accent:#818cf8; --accent-soft:#1e1b4b; --ok:#4ade80; --warn:#fbbf24;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:58px}
+  nav .brand{font-weight:700;color:var(--text)}
+  nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav ul a{color:var(--muted);font-size:.92rem}
+  nav ul a:hover{color:var(--text);text-decoration:none}
+
+  /* Sections */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:0 0 12px}
+  h2{font-size:1.5rem;margin:0 0 28px}
+  h3{margin:0 0 4px;font-size:1.1rem}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .eyebrow{color:var(--accent);font-weight:600;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+
+  /* Hero */
+  .hero{padding:84px 0 64px}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:640px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);
+    background:var(--surface);color:var(--text);font-weight:600;font-size:.95rem}
+  .btn:hover{text-decoration:none;border-color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:40px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .stat b{display:block;font-size:1.6rem;color:var(--accent)}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;
+    display:flex;flex-direction:column}
+  .card p{font-size:.95rem}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+  .tag{font-size:.75rem;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  .links{margin-top:auto;display:flex;gap:14px;font-size:.9rem;font-weight:600}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;
+    border:1px solid var(--warn);color:var(--warn);margin-left:8px;vertical-align:middle}
+  .progress{list-style:none;margin:6px 0 14px;padding:0;font-size:.9rem}
+  .progress li{padding:2px 0}
+  .progress li::before{display:inline-block;width:1.5em}
+  .progress .done::before{content:"✅"}
+  .progress .doing::before{content:"🔄"}
+  .progress .todo::before{content:"⬜"}
+
+  /* Timeline */
+  .job{border-left:2px solid var(--line);padding:0 0 28px 22px;position:relative}
+  .job::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .job:last-child{padding-bottom:0}
+  .job .when{font-size:.85rem;color:var(--muted)}
+  .job ul{margin:10px 0 0;padding-left:18px}
+  .job li{margin-bottom:6px;font-size:.95rem}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .skill-group{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .skill-group h3{font-size:.95rem;margin-bottom:10px}
+
+  ul.plain{padding-left:18px;margin:0}
+  ul.plain li{margin-bottom:10px}
+
+  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.85rem}
+  @media (max-width:640px){ nav ul{gap:12px} nav ul a{font-size:.85rem} .hero{padding-top:56px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top">Akshata Wagh</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Software Engineer · Bangalore, India</div>
+    <h1>I build reliable software, from backend services to AI-powered apps.</h1>
+    <p class="lead">Software engineer with about 4 years of experience designing APIs and microservices in Python,
+      Scala and JavaScript, writing well-tested code, and shipping production releases, now also building
+      LLM-powered applications.</p>
+    <div class="btns">
+      <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">View Resume (PDF)</a>
+      <a class="btn" href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/akshatawagh" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="mailto:akshatarwagh@gmail.com">Email me</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>120s → 20s</b><span>Study DB processing time (Datahub)</span></div>
+      <div class="stat"><b>83%</b><span>Ingestion throughput improvement</span></div>
+      <div class="stat"><b>2% → 82%</b><span>Code coverage raised (PDI)</span></div>
+      <div class="stat"><b>10</b><span>Major production releases led</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>I'm a software engineer who started at IQVIA building microservices and REST APIs, and now works on a clinical
+      imaging platform at GE Healthcare. I care about clean design, solid testing and smooth releases, and I enjoy
+      taking slow or fragile code and making it fast and dependable.</p>
+    <p>Outside work, I'm exploring the AI side of software: building LangGraph agents and RAG applications, and
+      learning how LLMs work internally by building a transformer from scratch.</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Agentic AI Job-Search Agent</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">Qwen3</span><span class="tag">RAG</span></div>
+        <p>An agentic system that discovers jobs, matches them to a resume, analyses skill gaps and tracks applications.
+          Uses LLM orchestration, tool calling, stateful workflows and fault-tolerant execution.</p>
+        <div class="links">
+          <a href="https://github.com/YOUR_GITHUB_USERNAME/job-search-agent" target="_blank" rel="noopener">Code →</a>
+          <!-- <a href="DEMO_LINK" target="_blank" rel="noopener">Demo →</a> -->
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>NutriGraph AI</h3>
+        <div class="tags"><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">Ollama</span></div>
+        <p>An Indian nutrition assistant that extracts biomarkers from blood reports and generates personalised
+          meal plans, using retrieval-augmented generation over local models.</p>
+        <div class="links">
+          <a href="https://github.com/YOUR_GITHUB_USERNAME/nutrigraph-ai" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Fraudulent Claims Detection</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">NetworkX</span><span class="tag">Graph analysis</span></div>
+        <p>Detects suspicious clusters in U.S. claims data using graph-based analysis and pattern recognition,
+          surfacing connected entities that single-record checks miss.</p>
+        <div class="links">
+          <a href="https://github.com/YOUR_GITHUB_USERNAME/fraud-claims-detection" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <!-- EDIT THE PROGRESS LIST AS YOU FINISH EACH STEP: use class="done", "doing" or "todo" -->
+      <article class="card">
+        <h3>LLM from Scratch <span class="badge">In progress</span></h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Transformers</span></div>
+        <p>Building a GPT-style language model from first principles to understand how LLMs work under the hood.</p>
+        <ul class="progress">
+          <li class="doing">Tokenization and embeddings</li>
+          <li class="todo">Self-attention (next)</li>
+          <li class="todo">Multi-head attention and causal masking</li>
+          <li class="todo">Transformer block (LayerNorm, feed-forward, residuals)</li>
+          <li class="todo">Training loop and text generation</li>
+        </ul>
+        <p class="muted" style="font-size:.8rem">Last updated: Nov 2026</p>
+        <div class="links">
+          <a href="https://github.com/YOUR_GITHUB_USERNAME/llm-from-scratch" target="_blank" rel="noopener">Follow along →</a>
+        </div>
+      </article>
+
+    </div>
+
+    <h2 style="margin-top:48px">Work highlights</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Datahub: clinical imaging platform</h3>
+        <p class="muted">GE Healthcare</p>
+        <p>Cut study processing time from 120s to 20s with a multiprocessing, queue-driven design and tuned database
+          pooling, and built real-time UI updates. Also helped build a multi-tenant ingestion service on AWS that
+          reduced processing overhead by 60%.</p>
+      </article>
+      <article class="card">
+        <h3>Patient Density Insights</h3>
+        <p class="muted">IQVIA</p>
+        <p>Scala microservice with 10 custom data-quality rules that cut manual effort by 50%, plus Python automation
+          that improved PDI-Client operational efficiency by 20%.</p>
+      </article>
+      <article class="card">
+        <h3>Country Strategy</h3>
+        <p class="muted">IQVIA</p>
+        <p>Automated country ranking for clinical trials with asynchronous SQS-based endpoints (30% faster delivery) and
+          migrated workloads from EKS to AWS Lambda for better scalability and cost.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <h3>Software Engineer · GE Healthcare</h3>
+      <div class="when">Nov 2025 – Present · Bangalore</div>
+      <ul>
+        <li>Built a multiprocessing, queue-driven DICOM processing flow with tuned SQLAlchemy pooling, cutting study DB processing from 120s to 20s and improving ingestion throughput by 83%.</li>
+        <li>Engineered a multi-tenant serverless imaging pipeline on AWS (Lambda, S3, SNS, SQS) with 8 MB constant-memory streaming, cross-account access and partial-batch retries for zero-data-loss ingestion.</li>
+        <li>Implemented AWS Glue ETL workflows supporting AES-256-GCM encryption.</li>
+        <li>Developed JavaScript UI features that show title changes in real time.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Software Development Engineer · IQVIA</h3>
+      <div class="when">Aug 2022 – Oct 2025 · Bangalore</div>
+      <ul>
+        <li>Built a Scala microservice (MVC) with 10 custom data-quality rules, reducing manual effort by 50%.</li>
+        <li>Raised unit-test coverage from 2% to 82% using pytest.</li>
+        <li>Delivered RESTful APIs with Play, Flask and Connexion; CI/CD via GitHub Actions with OAuth 2.0 and Postman integration testing.</li>
+        <li>Led 10 major releases with documented deployment plans and rollback tags.</li>
+        <li>Collaborated with 8 cross-functional teams on shared services and API contracts.</li>
+      </ul>
+    </div>
+
+    <p class="muted" style="margin-top:24px"><b>Education:</b> B.Tech, Veermata Jijabai Technological Institute, Mumbai (8.1/10), 2018–2022</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill-group"><h3>Languages</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Java</span><span class="tag">HTML/CSS</span></div></div>
+      <div class="skill-group"><h3>Backend and frameworks</h3>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Django</span><span class="tag">Connexion</span><span class="tag">Play</span><span class="tag">REST APIs</span><span class="tag">Microservices</span></div></div>
+      <div class="skill-group"><h3>Frontend</h3>
+        <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span></div></div>
+      <div class="skill-group"><h3>Cloud and databases</h3>
+        <div class="tags"><span class="tag">AWS Lambda</span><span class="tag">S3</span><span class="tag">SQS/SNS</span><span class="tag">DynamoDB</span><span class="tag">Elasticsearch</span><span class="tag">PostgreSQL</span><span class="tag">Celery</span><span class="tag">Databricks</span></div></div>
+      <div class="skill-group"><h3>AI / LLM</h3>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">Tool calling</span></div></div>
+      <div class="skill-group"><h3>Engineering practice</h3>
+        <div class="tags"><span class="tag">Agile</span><span class="tag">GitHub/GitLab</span><span class="tag">CI/CD</span><span class="tag">SonarQube</span><span class="tag">SAST/DAST</span><span class="tag">JIRA</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="wrap">
+    <h2>Achievements and talks</h2>
+    <ul class="plain">
+      <li><b>Impact Award</b> for contributions in Q1 2025 (Mar 2025).</li>
+      <li><b>Bronze Award, Innolytics 2024</b> for a Gen AI copilot that assists sales reps (Oct 2024).</li>
+      <li><b>TechTalk on Amazon SQS</b> to 200+ attendees, covering decoupling, reliable delivery, scalability and security (Jun 2024).</li>
+      <li><b>Second place, Innolytics 2023</b> for a chatbot that helps sales reps pitch tailored content to physicians (Nov 2023).</li>
+      <li><b>AWS Certified Cloud Practitioner</b> (Sept 2024).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm open to software engineering roles. The quickest way to reach me is email.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:akshatarwagh@gmail.com">akshatarwagh@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/akshatawagh" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Akshata Wagh</div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
